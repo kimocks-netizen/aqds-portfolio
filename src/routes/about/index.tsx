@@ -1,7 +1,7 @@
 import { createRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from '../__root'
 import { motion } from 'motion/react'
-import { ArrowRight, MapPin, Award, GraduationCap } from 'lucide-react'
+import { ArrowRight, MapPin } from 'lucide-react'
 import { company } from '@/data/company'
 import { team } from '@/data/team'
 import { methodology } from '@/data/methodology'
@@ -25,16 +25,7 @@ const reveal = (delay = 0) => ({
   transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as const },
 })
 
-const SPECIALIST_ROLES = [
-  'UI/UX and accessibility specialist, where required',
-  'GIS and geospatial data specialist, where required',
-  'Quality assurance and testing specialist, where required',
-  'Content, learning design or facilitation support, where required',
-]
-
 function AboutPage() {
-  const lead = team[0]
-
   return (
     <div className="min-h-screen pt-16 bg-background">
 
@@ -93,93 +84,51 @@ function AboutPage() {
       </section>
 
       {/* Leadership */}
-      {lead && (
-        <section className="py-20 bg-muted/30">
-          <div className="max-w-6xl mx-auto px-6">
-            <motion.div {...reveal()} className="mb-10">
-              <p className="text-xs font-semibold tracking-widest uppercase text-primary mb-3">Leadership</p>
-              <h2 className="text-2xl font-bold">Technical lead & delivery</h2>
-            </motion.div>
+      <section className="py-20 bg-muted/30">
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div {...reveal()} className="mb-10">
+            <p className="text-xs font-semibold tracking-widest uppercase text-primary mb-3">Leadership</p>
+            <h2 className="text-2xl font-bold">The team behind the work</h2>
+          </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {/* Profile card */}
-              <motion.div {...reveal(0.07)} className="md:col-span-1">
-                <div className="rounded-2xl border border-border bg-card p-6 shadow-card text-center">
-                  <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto mb-4 overflow-hidden">
-                    <img
-                      src={lead.photo}
-                      alt={lead.name}
-                      className="w-full h-full object-cover object-top"
-                      onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
-                    />
+          <div className="grid sm:grid-cols-2 gap-6">
+            {team.map((member, i) => (
+              <motion.div key={member.id} {...reveal(i * 0.08)}>
+                <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-card hover:shadow-glow transition-shadow duration-300 flex flex-col justify-between">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="w-16 h-16 rounded-full bg-primary/10 overflow-hidden flex-shrink-0">
+                      <img
+                        src={member.photo}
+                        alt={member.name}
+                        className="w-full h-full object-cover object-top"
+                        onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-base leading-snug">{member.name}</h3>
+                      <p className="text-xs text-primary font-medium mt-0.5">{member.title}</p>
+                      <div className="flex items-center gap-1 text-xs text-muted-foreground mt-1">
+                        <MapPin size={10} /> South Africa
+                      </div>
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors mt-1"
+                        >
+                          <LinkedinIcon /> LinkedIn
+                        </a>
+                      )}
+                    </div>
                   </div>
-                  <h3 className="font-bold text-base">{lead.name}</h3>
-                  <p className="text-xs text-primary font-medium mt-1 mb-3">{lead.title}</p>
-                  <div className="flex items-center justify-center gap-1 text-xs text-muted-foreground mb-4">
-                    <MapPin size={11} /> South Africa
-                  </div>
-                  {lead.linkedin && (
-                    <a
-                      href={lead.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      <LinkedinIcon /> LinkedIn Profile
-                    </a>
-                  )}
+                  <p className="text-xs text-muted-foreground leading-relaxed text-justify">{member.bio}</p>
                 </div>
               </motion.div>
-
-              {/* Bio + credentials */}
-              <motion.div {...reveal(0.1)} className="md:col-span-2 space-y-6">
-                <p className="text-sm text-muted-foreground leading-relaxed">{lead.bio}</p>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="rounded-xl border border-border bg-card p-4">
-                    <div className="flex items-center gap-2 mb-3">
-                      <GraduationCap size={14} className="text-primary" />
-                      <span className="text-xs font-semibold">Education</span>
-                    </div>
-                    <ul className="space-y-1.5">
-                      {lead.education.map((edu: string) => (
-                        <li key={edu} className="text-xs text-muted-foreground leading-snug">{edu}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="rounded-xl border border-border bg-card p-4">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Award size={14} className="text-primary" />
-                      <span className="text-xs font-semibold">AWS Certifications</span>
-                    </div>
-                    <ul className="space-y-1.5">
-                      {lead.certifications.map((cert: string) => (
-                        <li key={cert} className="text-xs text-muted-foreground leading-snug">{cert}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Delivery structure */}
-            <motion.div {...reveal(0.15)} className="mt-10 rounded-2xl border border-border bg-card p-7 shadow-card">
-              <h3 className="font-semibold text-base mb-2">Delivery structure</h3>
-              <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-                The Team Lead & Software Engineer is responsible for technical leadership, architecture, core engineering decisions, delivery coordination, quality oversight and client-facing technical reporting. Specialist resources are engaged according to agreed scope and required skills.
-              </p>
-              <ul className="grid sm:grid-cols-2 gap-2">
-                {SPECIALIST_ROLES.map(role => (
-                  <li key={role} className="flex items-start gap-2 text-xs text-muted-foreground">
-                    <span className="mt-1.5 w-1 h-1 rounded-full bg-primary flex-shrink-0" />
-                    {role}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* Company information */}
       <section className="py-20">
@@ -187,22 +136,47 @@ function AboutPage() {
           <motion.div {...reveal()} className="mb-8">
             <h2 className="text-2xl font-bold">Company information</h2>
           </motion.div>
-          <motion.div {...reveal(0.07)} className="rounded-2xl border border-border bg-card p-7 shadow-card max-w-lg">
-            <dl className="space-y-3 text-sm">
-              {[
-                { label: 'Registered name',   value: company.legalName },
-                { label: 'Registration No.',  value: company.registrationNumber },
-                { label: 'Business focus',    value: 'Digital solutions, software engineering and technology consulting' },
-                { label: 'Email',             value: company.email },
-                { label: 'Telephone',         value: company.phone },
-                { label: 'Geographic market', value: company.location },
-              ].map(({ label, value }) => (
-                <div key={label} className="flex gap-4">
-                  <dt className="text-muted-foreground w-36 flex-shrink-0 text-xs">{label}</dt>
-                  <dd className="text-xs font-medium">{value}</dd>
+          <motion.div {...reveal(0.07)}>
+            <div className="grid sm:grid-cols-2 gap-6 items-stretch">
+
+              {/* Logo + description */}
+              <div className="rounded-2xl border border-border bg-card p-7 shadow-card flex flex-col justify-between gap-6">
+                <div>
+                  <img
+                    src="/adqs-dark-logo.png"
+                    alt="Adequate Strategies"
+                    className="dark:block hidden h-10 w-auto object-contain mb-5"
+                    onError={e => { e.currentTarget.style.display = 'none' }}
+                  />
+                  <img
+                    src="/adqs-light-logo.png"
+                    alt="Adequate Strategies"
+                    className="dark:hidden block h-10 w-auto object-contain mb-5"
+                    onError={e => { e.currentTarget.style.display = 'none' }}
+                  />
+                  <p className="text-sm text-muted-foreground leading-relaxed">{company.extendedDescription}</p>
                 </div>
-              ))}
-            </dl>
+                <p className="text-xs text-muted-foreground/60">{company.tagline}</p>
+              </div>
+
+              {/* Key details */}
+              <div className="rounded-2xl border border-border bg-card p-7 shadow-card">
+                <p className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-5">Company Details</p>
+                <dl className="space-y-4">
+                  {[
+                    { label: 'Registration No.', value: company.registrationNumber },
+                    { label: 'Email',            value: company.email },
+                    { label: 'Telephone',        value: company.phone },
+                    { label: 'Location',         value: company.location },
+                  ].map(({ label, value }) => (
+                    <div key={label} className="flex flex-col gap-0.5">
+                      <dt className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground/60">{label}</dt>
+                      <dd className="text-sm font-medium">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
