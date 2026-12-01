@@ -29,10 +29,10 @@ export function Hero() {
       <FloatingOrbs />
 
       <div className="relative z-10 w-full px-6 md:px-16 py-16">
-        <div className="relative flex flex-row items-center min-h-[60vh]">
+        <div className="relative flex flex-col md:flex-row items-center md:min-h-[60vh] gap-8 md:gap-0">
 
-          {/* Left — text */}
-          <div className="flex-1 pr-8 md:pr-[520px] lg:pr-[600px] xl:pr-[660px]">
+          {/* Text */}
+          <div className="flex-1 w-full md:pr-[520px] lg:pr-[600px] xl:pr-[660px]">
             <motion.p {...fade(0.1)} className="text-xs font-semibold tracking-widest uppercase text-primary mb-4">
               Adequate Strategies (Pty) Ltd
             </motion.p>
@@ -76,12 +76,12 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right — hero visual, bleeding off the right edge */}
+          {/* Hero visual — below text on mobile, absolute right on desktop */}
           <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: 0, y: 20 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-[480px] lg:w-[580px] xl:w-[640px] pointer-events-none"
+            className="w-full max-w-sm mx-auto md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 md:w-[480px] lg:w-[580px] xl:w-[640px] md:max-w-none pointer-events-none"
           >
             <div className="relative">
               <div className="absolute inset-0 bg-brand-gradient opacity-20 blur-3xl scale-110" />

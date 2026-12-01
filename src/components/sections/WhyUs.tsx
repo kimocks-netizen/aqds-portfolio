@@ -66,12 +66,10 @@ export function WhyUs() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {DIFFERENTIATORS.map((item, i) => {
             const Icon = item.icon
-            const isLast = i === DIFFERENTIATORS.length - 1
             return (
               <motion.div
                 key={item.title}
                 {...reveal(i * 0.07)}
-                className={isLast ? 'sm:col-span-2 lg:col-span-3' : ''}
               >
                 <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-card hover:shadow-glow hover:border-primary/20 transition-all duration-300">
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center mb-4">

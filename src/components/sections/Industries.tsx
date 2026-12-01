@@ -30,14 +30,14 @@ export function Industries() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 gap-5">
           {industries.map((industry, i) => {
             const isLast = i === industries.length - 1
             return (
               <motion.div
                 key={industry.id}
                 {...reveal(i * 0.07)}
-                className={isLast ? 'sm:col-span-2 lg:col-span-3' : ''}
+                className={isLast ? 'sm:col-span-2' : ''}
               >
                 <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-card hover:shadow-glow hover:border-primary/20 transition-all duration-300">
                   <h3 className="font-semibold text-sm mb-2">{industry.title}</h3>

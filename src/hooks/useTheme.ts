@@ -10,11 +10,11 @@ interface ThemeStore {
 
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark')
-  localStorage.setItem('portfolio-theme', theme)
+  localStorage.setItem('adqs-theme', theme)
 }
 
 function getInitialTheme(): Theme {
-  const stored = localStorage.getItem('portfolio-theme') as Theme | null
+  const stored = localStorage.getItem('adqs-theme') as Theme | null
   if (stored) return stored
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
